@@ -59,8 +59,8 @@ export const Breakfast: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col">
             <div className="relative group overflow-hidden bg-[#EFE8DA] shadow-xs aspect-[4/3] md:aspect-[16/11]">
               <img
-                src="/assets/aistudio/IMG_7570_119f1654.jpg"
-                alt="Fresh Rooftop Coffee and Morning Breakfast Station at Dar Randigaba"
+                src="/assets/aistudio/la-terrasse-22_2e4fef13.jpg"
+                alt="La Pavoni Lever Espresso Machine and Guests Relaxing on the Rooftop Terrace at Dar Randigaba"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103"
               />
               <div className="absolute bottom-4 left-4 bg-[#24241F]/80 backdrop-blur-xs text-[#F7F3EA] px-3.5 py-1.5 text-xs font-sans tracking-[0.2em] uppercase">

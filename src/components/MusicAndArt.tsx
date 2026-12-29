@@ -36,7 +36,7 @@ export const MusicAndArt: React.FC = () => {
         fr: 'Grandes lanternes de papier diffusant une clarté ambrée sur les portraits d’art ornant les murs du salon.',
         ar: 'فوانيس ورقية أسطوانية تضفي إضاءة عنبرية دافئة على جدران الصالون المزدانة باللوحات الفنية.'
       },
-      image: '/assets/aistudio/WhatsApp_Image_2026-10-19_at_17.12.03__8__f674b9a1.jpeg',
+      image: '/assets/aistudio/salon-1er-etage-08_6bab5be7.jpg',
       tag: 'ART & LIGHT'
     },
     {

@@ -1,20 +1,19 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export const WhatsAppFloat: React.FC = () => {
   const { settings, language } = useApp();
 
-  const cleanPhone = settings.phone.replace(/[^0-9]/g, '');
-  const encodedMsg = encodeURIComponent(settings.whatsappMessage);
-  const href = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+  const href = buildWhatsAppUrl(settings.whatsappMessage);
 
   return (
     <aside aria-label="WhatsApp Assistance" className="fixed bottom-6 right-6 z-30">
       <a
         href={href}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         className="group flex items-center gap-2.5 px-4 py-2.5 bg-[#4B502E] text-[#FCFBF7] shadow-lg hover:bg-[#414628] transition-all duration-300 border border-[#F7F3EA]/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B502E]"
         aria-label="Chat with Dar Randigaba on WhatsApp"
       >
