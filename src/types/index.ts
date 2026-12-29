@@ -56,20 +56,6 @@ export interface Review {
   quote: LocalizedString;
 }
 
-export interface JournalArticle {
-  id: string;
-  slug: string;
-  title: LocalizedString;
-  subtitle: LocalizedString;
-  author: string;
-  date: string;
-  readTime: string;
-  heroImage: string;
-  excerpt: LocalizedString;
-  pullQuote?: LocalizedString;
-  content: LocalizedString[];
-}
-
 export interface GalleryItem {
   id: string;
   title: LocalizedString;

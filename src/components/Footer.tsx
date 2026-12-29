@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { MapPin, Phone, Mail, Instagram, Compass } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { language, setLanguage, settings, setIs404Open } = useApp();
+  const { language, settings } = useApp();
 
   return (
     <footer id="footer" className="bg-[#24241F] text-[#F7F3EA] pt-20 pb-12 border-t border-[#4B502E]/30">
@@ -62,11 +62,6 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#taroudant" className="hover:text-[#FCFBF7] transition-colors">
                   {language === 'fr' ? 'Taroudant' : language === 'ar' ? 'تارودانت' : 'Taroudant'}
-                </a>
-              </li>
-              <li>
-                <a href="#journal" className="hover:text-[#FCFBF7] transition-colors">
-                  {language === 'fr' ? 'Journal' : language === 'ar' ? 'المجلة' : 'Journal'}
                 </a>
               </li>
             </ul>
@@ -143,13 +138,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setIs404Open(true)}
-              className="hover:text-[#D9C8AE] transition-colors cursor-pointer"
-            >
-              {language === 'fr' ? 'Page 404' : language === 'ar' ? 'صفحة 404' : '404 Preview'}
-            </button>
+            <span>By bird</span>
           </div>
         </div>
       </div>

@@ -306,7 +306,7 @@ export const BookingModal: React.FC = () => {
                 >
                   {rooms.map((r) => (
                     <option key={r.id} value={r.id}>
-                      {r.name[language]} ({r.pricePerNight} {r.currency}/night)
+                      {r.name[language]}
                     </option>
                   ))}
                   <option value="any">Any Available Sanctuary</option>
@@ -326,11 +326,7 @@ export const BookingModal: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 flex items-center justify-between">
-                <span className="text-xs text-[#24241F]/60">
-                  {selectedRoomObj ? `${selectedRoomObj.pricePerNight} € / night` : ''}
-                </span>
-
+              <div className="pt-4 flex items-center justify-end">
                 <button
                   type="submit"
                   className="px-8 py-3 bg-[#4B502E] text-[#F7F3EA] text-xs font-sans tracking-[0.2em] uppercase hover:bg-[#414628] transition-colors cursor-pointer"

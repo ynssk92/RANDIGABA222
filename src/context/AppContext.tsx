@@ -5,21 +5,18 @@ import {
   Experience,
   TimelineEvent,
   Review,
-  JournalArticle,
   GalleryItem,
   BookingRequest,
   SiteSettings
 } from '../types';
 import {
-  INITIAL_SETTINGS,
-  INITIAL_ROOMS,
-  INITIAL_TIMELINE,
-  INITIAL_EXPERIENCES,
-  INITIAL_REVIEWS,
-  INITIAL_ARTICLES,
-  INITIAL_GALLERY,
-  INITIAL_BOOKINGS
-} from '../data/initialData';
+  SITE_SETTINGS,
+  DAR_ROOMS,
+  TAROUDANT_TIMELINE,
+  DAR_EXPERIENCES,
+  GUEST_REVIEWS,
+  GALLERY_ITEMS
+} from '../data/darContent';
 
 export interface AppContextType {
   language: Language;
@@ -29,7 +26,6 @@ export interface AppContextType {
   experiences: Experience[];
   timeline: TimelineEvent[];
   reviews: Review[];
-  articles: JournalArticle[];
   gallery: GalleryItem[];
   bookings: BookingRequest[];
   addBooking: (booking: Omit<BookingRequest, 'id' | 'createdAt' | 'status'>) => string;
@@ -38,8 +34,6 @@ export interface AppContextType {
   // Global Public Modals & Views
   activeRoomModal: Room | null;
   setActiveRoomModal: (room: Room | null) => void;
-  activeArticleModal: JournalArticle | null;
-  setActiveArticleModal: (article: JournalArticle | null) => void;
   isBookingOpen: boolean;
   setIsBookingOpen: (open: boolean) => void;
   selectedBookingRoomId: string | null;
@@ -57,22 +51,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return (localStorage.getItem(STORAGE_PREFIX + 'lang') as Language) || 'en';
   });
 
-  const [settings] = useState<SiteSettings>(INITIAL_SETTINGS);
-  const [rooms] = useState<Room[]>(INITIAL_ROOMS);
-  const [experiences] = useState<Experience[]>(INITIAL_EXPERIENCES);
-  const [timeline] = useState<TimelineEvent[]>(INITIAL_TIMELINE);
-  const [reviews] = useState<Review[]>(INITIAL_REVIEWS);
-  const [articles] = useState<JournalArticle[]>(INITIAL_ARTICLES);
-  const [gallery] = useState<GalleryItem[]>(INITIAL_GALLERY);
+  const [settings] = useState<SiteSettings>(SITE_SETTINGS);
+  const [rooms] = useState<Room[]>(DAR_ROOMS);
+  const [experiences] = useState<Experience[]>(DAR_EXPERIENCES);
+  const [timeline] = useState<TimelineEvent[]>(TAROUDANT_TIMELINE);
+  const [reviews] = useState<Review[]>(GUEST_REVIEWS);
+  const [gallery] = useState<GalleryItem[]>(GALLERY_ITEMS);
 
   const [bookings, setBookings] = useState<BookingRequest[]>(() => {
     const saved = localStorage.getItem(STORAGE_PREFIX + 'bookings');
-    return saved ? JSON.parse(saved) : INITIAL_BOOKINGS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   // Global Public Modals & Navigation
   const [activeRoomModal, setActiveRoomModal] = useState<Room | null>(null);
-  const [activeArticleModal, setActiveArticleModal] = useState<JournalArticle | null>(null);
   const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
   const [selectedBookingRoomId, setSelectedBookingRoomId] = useState<string | null>(null);
   const [is404Open, setIs404Open] = useState<boolean>(false);
@@ -120,15 +112,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         experiences,
         timeline,
         reviews,
-        articles,
         gallery,
         bookings,
         addBooking,
         settings,
         activeRoomModal,
         setActiveRoomModal,
-        activeArticleModal,
-        setActiveArticleModal,
         isBookingOpen,
         setIsBookingOpen,
         selectedBookingRoomId,

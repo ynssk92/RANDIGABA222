@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { Room } from '../types';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Rooms: React.FC = () => {
   const { language, rooms, setActiveRoomModal, openBookingForRoom } = useApp();
+  const [activePhotoByRoom, setActivePhotoByRoom] = useState<Record<string, number>>({});
 
   const title = {
     en: 'Rooms for unhurried days.',
@@ -12,9 +14,13 @@ export const Rooms: React.FC = () => {
   };
 
   const subtitle = {
-    en: 'Restored with earthen pisé walls, tactile raw Moroccan linen, private tadelakt bathrooms, and quiet courtyard views.',
-    fr: 'Restaurées en pisé traditionnel, lin brut marocain, salles d’eau privatives en tadelakt et vue sereine sur les patios.',
-    ar: 'رُممت بجدران الطين العازلة، والكتان المغربي الطبيعي، وحمامات التدلاكت المستقلة، مع إطلالات هادئة على الفناء.',
+    en: 'Restored with earthen pisé walls, tactile raw Moroccan linen, private bathrooms, and quiet street or courtyard views.',
+    fr: 'Restaurées en pisé traditionnel, lin brut marocain, salles d’eau privatives et vues sereines sur la rue ou le patio central.',
+    ar: 'رُممت بجدران الطين العازلة، والكتان المغربي الطبيعي، وحمامات خاصة، مع إطلالات هادئة على الشارع أو الفناء المركزي.',
+  };
+
+  const setRoomPhoto = (roomId: string, index: number) => {
+    setActivePhotoByRoom((prev) => ({ ...prev, [roomId]: index }));
   };
 
   return (
@@ -37,6 +43,19 @@ export const Rooms: React.FC = () => {
         <div className="space-y-24 md:space-y-32">
           {rooms.map((room: Room, index: number) => {
             const isReversed = index % 2 === 1;
+            const gallery = room.gallery && room.gallery.length > 0 ? room.gallery : [room.image];
+            const activeIndex = (activePhotoByRoom[room.id] ?? 0) % gallery.length;
+            const currentImage = gallery[activeIndex] || room.image;
+
+            const handlePrev = (e: React.MouseEvent) => {
+              e.stopPropagation();
+              setRoomPhoto(room.id, (activeIndex - 1 + gallery.length) % gallery.length);
+            };
+
+            const handleNext = (e: React.MouseEvent) => {
+              e.stopPropagation();
+              setRoomPhoto(room.id, (activeIndex + 1) % gallery.length);
+            };
 
             return (
               <div
@@ -45,24 +64,71 @@ export const Rooms: React.FC = () => {
                   isReversed ? 'lg:flex-row-reverse' : ''
                 }`}
               >
-                {/* Large Editorial Image */}
+                {/* Large Editorial Image + Thumbnail Strip */}
                 <div
-                  className={`lg:col-span-7 cursor-pointer group ${
+                  className={`lg:col-span-7 ${
                     isReversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
-                  onClick={() => setActiveRoomModal(room)}
                 >
-                  <div className="relative overflow-hidden bg-[#D9C8AE] shadow-xs aspect-[16/11]">
+                  <div
+                    className="relative overflow-hidden bg-[#D9C8AE] shadow-xs aspect-[16/11] cursor-pointer group"
+                    onClick={() => setActiveRoomModal(room)}
+                  >
                     <img
-                      src={room.image}
-                      alt={room.name[language]}
-                      referrerPolicy="no-referrer"
+                      src={currentImage}
+                      alt={`${room.name[language]} — ${activeIndex + 1}`}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103"
                     />
-                    <div className="absolute top-4 left-4 bg-[#F7F3EA]/90 backdrop-blur-xs px-3 py-1 text-xs font-sans tracking-[0.18em] uppercase text-[#4B502E]">
-                      {room.pricePerNight} {room.currency} / {language === 'fr' ? 'nuit' : language === 'ar' ? 'ليلة' : 'night'}
-                    </div>
+                    {gallery.length > 1 && (
+                      <>
+                        <div className="absolute bottom-4 right-4 bg-[#24241F]/65 text-[#F7F3EA] px-2.5 py-1 text-[11px] font-sans tracking-[0.18em]">
+                          {activeIndex + 1} / {gallery.length}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handlePrev}
+                          aria-label={`Previous photo of ${room.name[language]}`}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-[#F7F3EA]/85 hover:bg-[#4B502E] hover:text-[#F7F3EA] text-[#24241F] transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft size={18} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          aria-label={`Next photo of ${room.name[language]}`}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-[#F7F3EA]/85 hover:bg-[#4B502E] hover:text-[#F7F3EA] text-[#24241F] transition-colors cursor-pointer"
+                        >
+                          <ChevronRight size={18} />
+                        </button>
+                      </>
+                    )}
                   </div>
+
+                  {/* Interactive Thumbnail Strip (4 to 8 images) */}
+                  {gallery.length > 1 && (
+                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 mt-3">
+                      {gallery.map((imgUrl, idx) => (
+                        <button
+                          key={`${room.id}-thumb-${idx}`}
+                          type="button"
+                          onClick={() => setRoomPhoto(room.id, idx)}
+                          aria-label={`${room.name[language]} photo ${idx + 1}`}
+                          className={`relative aspect-[4/3] overflow-hidden bg-[#D9C8AE] cursor-pointer transition-all duration-200 ${
+                            activeIndex === idx
+                              ? 'ring-2 ring-[#4B502E] opacity-100'
+                              : 'opacity-65 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={imgUrl}
+                            alt={`${room.name[language]} preview ${idx + 1}`}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Editorial Details Column */}

@@ -1,17 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { Logo } from './Logo';
-import { X, Check } from 'lucide-react';
+import { X, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const RoomDetailModal: React.FC = () => {
   const { activeRoomModal, setActiveRoomModal, language, openBookingForRoom } = useApp();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+
+  useEffect(() => {
+    setSelectedImageIndex(0);
+  }, [activeRoomModal?.id]);
 
   if (!activeRoomModal) return null;
 
   const images = activeRoomModal.gallery.length > 0
     ? activeRoomModal.gallery
     : [activeRoomModal.image];
+
+  const safeIndex = selectedImageIndex % images.length;
+
+  const handlePrev = () => {
+    setSelectedImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  const handleNext = () => {
+    setSelectedImageIndex((prev) => (prev + 1) % images.length);
+  };
 
   return (
     <div
@@ -36,23 +50,46 @@ export const RoomDetailModal: React.FC = () => {
             {/* Main Featured Photo */}
             <div className="relative aspect-[16/11] overflow-hidden bg-[#D9C8AE] mb-4">
               <img
-                src={images[selectedImageIndex] || activeRoomModal.image}
-                alt={activeRoomModal.name[language]}
-                referrerPolicy="no-referrer"
+                src={images[safeIndex] || activeRoomModal.image}
+                alt={`${activeRoomModal.name[language]} — ${safeIndex + 1}`}
                 className="w-full h-full object-cover transition-all duration-500"
               />
+              {images.length > 1 && (
+                <>
+                  <div className="absolute bottom-3 right-3 bg-[#24241F]/65 text-[#F7F3EA] px-2.5 py-1 text-[11px] font-sans tracking-[0.18em]">
+                    {safeIndex + 1} / {images.length}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous room photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-[#F7F3EA]/85 hover:bg-[#4B502E] hover:text-[#F7F3EA] text-[#24241F] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next room photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-[#F7F3EA]/85 hover:bg-[#4B502E] hover:text-[#F7F3EA] text-[#24241F] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Gallery Thumbnails */}
             {images.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pb-2">
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                 {images.map((imgUrl, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`relative w-20 h-14 shrink-0 overflow-hidden cursor-pointer transition-opacity ${
-                      selectedImageIndex === idx
+                    aria-label={`View photo ${idx + 1}`}
+                    className={`relative aspect-[4/3] overflow-hidden cursor-pointer transition-opacity ${
+                      safeIndex === idx
                         ? 'ring-2 ring-[#4B502E] opacity-100'
                         : 'opacity-60 hover:opacity-100'
                     }`}
@@ -60,7 +97,6 @@ export const RoomDetailModal: React.FC = () => {
                     <img
                       src={imgUrl}
                       alt={`Thumbnail ${idx + 1}`}
-                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -85,19 +121,14 @@ export const RoomDetailModal: React.FC = () => {
                 {activeRoomModal.tagline[language]}
               </p>
 
-              {/* Price & Capacity Strip */}
-              <div className="flex items-baseline justify-between border-y border-[#4B502E]/20 py-3 mb-6">
-                <div>
-                  <span className="text-2xl font-serif font-medium text-[#24241F]">
-                    {activeRoomModal.pricePerNight} {activeRoomModal.currency}
-                  </span>
-                  <span className="text-xs font-sans text-[#24241F]/60 ml-1.5">
-                    / {language === 'fr' ? 'nuit, petit-déj inclus' : language === 'ar' ? 'ليلة مع الإفطار' : 'night, breakfast included'}
-                  </span>
-                </div>
+              {/* Capacity & Inclusion Strip */}
+              <div className="flex items-center justify-between border-y border-[#4B502E]/20 py-3 mb-6">
                 <div className="text-xs font-sans text-[#4B502E] font-medium tracking-wide">
                   {activeRoomModal.capacity} · {activeRoomModal.size}
                 </div>
+                <span className="text-xs font-sans text-[#24241F]/65">
+                  {language === 'fr' ? 'Petit-déjeuner inclus' : language === 'ar' ? 'الإفطار مشمول' : 'Breakfast included'}
+                </span>
               </div>
 
               {/* Description */}

@@ -27,7 +27,6 @@ export const Header: React.FC = () => {
     { href: '#experiences', label: { en: 'Experiences', fr: 'Expériences', ar: 'التجارب' } },
     { href: '#taroudant', label: { en: 'Taroudant', fr: 'Taroudant', ar: 'تارودانت' } },
     { href: '#gallery', label: { en: 'Gallery', fr: 'Galerie', ar: 'الصور' } },
-    { href: '#journal', label: { en: 'Journal', fr: 'Journal', ar: 'المجلة' } },
   ];
 
   const languages: { code: Language; label: string }[] = [

@@ -21,14 +21,19 @@ export const EditorialIntro: React.FC = () => {
       ar: 'لقضاء ليلة عابرة.',
     },
     paragraph1: {
-      en: 'Dar Randigaba was born from a desire to slow down. Hidden behind an unassuming wooden doorway in the ancient Medina of Taroudant, this historic home was gently restored using traditional clay, lime wash, and cedarwood—honoring the architectural rhythm of Southern Morocco.',
-      fr: 'Dar Randigaba est né d’un profond désir de ralentir. Dissimulée derrière une discrète porte de cèdre au cœur de la médina de Taroudant, cette demeure séculaire a été patiemment restaurée à la chaux, au pisé et aux bois nobles—dans le respect absolu des traditions architecturales du Sud marocain.',
-      ar: 'وُلدت دار رانديغابا من رغبة أصيلة في التمهل والسكينة. وراء باب خشبي عتيق في قلب مدينة تارودانت، رُمم هذا البيت التاريخي بعناية فائقة باستخدام الطين والجير التقليدي وخشب الأرز العطري—احتفاءً بإيقاع العمارة العريقة في جنوب المغرب.',
+      en: 'Dar Randigaba is situated just outside the walls of Taroudant, a friendly, laid back market town less than 10 minutes walk, an hour’s drive from Agadir.',
+      fr: 'Dar Randigaba est situé juste à l’extérieur des remparts de Taroudant, une ville marchande conviviale et détendue à moins de 10 minutes à pied, et à une heure de route d’Agadir.',
+      ar: 'تقع دار رانديغابا مباشرة خارج أسوار تارودانت، المدينة الهادئة والودودة ذات الأسواق التقليدية، على بُعد أقل من 10 دقائق سيراً على الأقدام وساعة واحدة بالسيارة من أكادير.',
     },
     paragraph2: {
-      en: 'Here, luxury is not measured in marble or golden embellishments. It lives in the soft shadows cast by orange branches at midday, the warm crackle of an old jazz record on the turntable, raw linen sheets, and conversations shared over mint tea.',
-      fr: 'Ici, le luxe ne se mesure ni en marbre étincelant ni en dorures. Il réside dans la fraîcheur des orangers à midi, le crépitement d’un vinyle de jazz sur la platine, le contact du lin brut et la sincérité des échanges autour d’un thé à la menthe.',
-      ar: 'هنا، لا تُقاس الفخامة بالرخام البراق ولا بالزخارف المذهبة، بل تتجلى في ظلال أغصان النارنج وقت الظهيرة، ونغمات أسطوانة جاز عتيقة، وملمس الكتان الطبيعي، وحوارات دافئة تتناغم مع كؤوس الشاي.',
+      en: 'This guest house is a comfortable, relaxed and fun place to stay while visiting Taroudant. With two floors, each with two double rooms, plus a triple room it can easily hold up to 10 people. In addition there is a terrace from which there is a beautiful view of both the High Atlas mountain range and the walls which run around Taroudant. The terrace is a great place to hangout if you want to try a night out under the stars.',
+      fr: 'Cette maison d’hôtes est un lieu confortable, détendu et chaleureux pour séjourner à Taroudant. Répartie sur deux étages comprenant chacun deux chambres doubles ainsi qu’une chambre triple, elle peut facilement accueillir jusqu’à 10 personnes. Elle dispose également d’une terrasse offrant une vue magnifique sur la chaîne du Haut Atlas et les remparts de Taroudant — un endroit idéal pour se détendre ou passer une soirée sous les étoiles.',
+      ar: 'تُعد دار الضيافة هذه مكاناً مريحاً، وهادئاً، وممتعاً للإقامة أثناء زيارة تارودانت. تضم طابقين، يحتوي كل منهما على غرفتين مزدوجتين، بالإضافة إلى غرفة ثلاثية، مما يتيح استيعاب ما يصل إلى 10 أشخاص بكل راحة. كما تتوفر شرفة تطل على منظر بديع لسلسلة جبال الأطلس الكبير والأسوار المحيطة بتارودانت، وهي مكان رائع للاسترخاء أو قضاء أمسية تحت النجوم.',
+    },
+    paragraph3: {
+      en: 'A communal kitchen is available if guests wish to cook for themselves although full catering, including traditional Moroccan meals such as different types of Tagine, Couscous and fish dishes, cookery courses, can be provided upon request.',
+      fr: 'Une cuisine commune est à votre disposition si vous souhaitez cuisiner vous-même, tandis qu’un service complet de restauration — incluant des plats marocains traditionnels tels que diverses variétés de tajines, couscous et plats de poisson, ainsi que des cours de cuisine — peut être proposé sur demande.',
+      ar: 'يتوفر مطبخ مشترك للضيوف الراغبين في الطهي بأنفسهم، كما يمكن توفير خدمة إطعام متكاملة عند الطلب تشمل الأطباق المغربية التقليدية مثل أنواع الطاجين المتعددة، والكسكس، وأطباق السمك، بالإضافة إلى دروس في فن الطبخ.',
     },
     caption: {
       en: 'DAR RANDIGABA · TAROUDANT',
@@ -55,6 +60,7 @@ export const EditorialIntro: React.FC = () => {
             <div className="space-y-6 text-[#24241F]/80 font-sans text-base sm:text-lg leading-relaxed max-w-xl">
               <p>{content.paragraph1[language]}</p>
               <p>{content.paragraph2[language]}</p>
+              <p>{content.paragraph3[language]}</p>
             </div>
 
             <div className="mt-10 pt-6 border-t border-[#4B502E]/20 flex items-center gap-8 text-xs font-sans tracking-[0.16em] uppercase text-[#4B502E]">
@@ -70,15 +76,15 @@ export const EditorialIntro: React.FC = () => {
           <div className="lg:col-span-5 flex flex-col">
             <div className="relative group overflow-hidden bg-[#EFE8DA] shadow-xs">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-10-19_at_17.11.09_6dca3c18.jpeg"
-                alt="Iconic Cobalt Blue Door #110 and Welcome Home Entrance at Dar Randigaba"
-                className="w-full aspect-[3/4] object-cover transition-transform duration-700 ease-out group-hover:scale-103"
+                src="/assets/aistudio/facade-randigaba-04_62065cf9.jpg"
+                alt="Dar Randigaba facade with cobalt blue door #110, wrought-iron sign, and Welcome Home threshold"
+                className="w-full aspect-[3/4] object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-103"
               />
             </div>
             {/* Small subtle caption as specified */}
             <div className="mt-3 flex items-center justify-between text-[11px] font-sans tracking-[0.2em] uppercase text-[#4B502E]/80">
               <span>{content.caption[language]}</span>
-              <span>FIG. 01 — DOOR N°110 · WELCOME HOME</span>
+              <span>Welcome Home</span>
             </div>
           </div>
         </div>

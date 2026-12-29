@@ -12,7 +12,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = parseInt(process.env.PORT || '3000', 10);
+
+// Parse port from CLI argument --port or environment. In dev mode, must default to 3000.
+const isProd = process.env.NODE_ENV === 'production';
+const portArgIndex = process.argv.indexOf('--port');
+const portArg = portArgIndex !== -1 && process.argv[portArgIndex + 1] ? process.argv[portArgIndex + 1] : undefined;
+const PORT = parseInt(portArg || (isProd ? process.env.PORT || '3000' : '3000'), 10);
 
 // Configuration & Secrets from environment variables
 const JWT_SECRET = process.env.JWT_SECRET || 'dar_randigaba_secret_jwt_key_2026_super_secure';
@@ -29,10 +34,9 @@ if (INITIAL_ADMIN_USERNAME !== 'admin@darrandigaba.com') {
 app.use(express.json());
 app.use(cookieParser());
 
-// Security Hardening Headers
+// Security Hardening Headers (allows embedding in AI Studio iframe)
 app.use((req: Request, res: Response, next: NextFunction) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();

@@ -14,12 +14,10 @@ import { TaroudantTimeline } from './components/TaroudantTimeline';
 import { Experiences } from './components/Experiences';
 import { GuestReviews } from './components/GuestReviews';
 import { Gallery } from './components/Gallery';
-import { Journal } from './components/Journal';
 import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { RoomDetailModal } from './components/RoomDetailModal';
-import { ArticleModal } from './components/ArticleModal';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { NotFoundView } from './components/NotFoundView';
 import { applySeoMetadataToHead } from './utils/seo';
@@ -83,7 +81,6 @@ const MainStoryContent: React.FC = () => {
         <Experiences />
         <GuestReviews />
         <Gallery />
-        <Journal />
         <FinalCta />
       </main>
 
@@ -96,7 +93,6 @@ const MainStoryContent: React.FC = () => {
       {/* Global Interactive Modals */}
       <BookingModal />
       <RoomDetailModal />
-      <ArticleModal />
     </div>
   );
 };
