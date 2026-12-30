@@ -18,8 +18,8 @@ yarn-error.log*
 !.env.example
 
 # Local database storage & state (contains bcrypt hashes, tokens, and audit trails)
-data/
-data/*.json
+/data/
+/data/*.json
 *.db
 *.sqlite
 *.sqlite3
