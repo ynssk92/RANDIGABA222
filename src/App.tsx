@@ -11,7 +11,6 @@ import { Breakfast } from './components/Breakfast';
 import { HostSaid } from './components/HostSaid';
 import { MusicAndArt } from './components/MusicAndArt';
 import { TaroudantTimeline } from './components/TaroudantTimeline';
-import { Experiences } from './components/Experiences';
 import { GuestReviews } from './components/GuestReviews';
 import { Gallery } from './components/Gallery';
 import { FinalCta } from './components/FinalCta';
@@ -78,7 +77,6 @@ const MainStoryContent: React.FC = () => {
         <HostSaid />
         <MusicAndArt />
         <TaroudantTimeline />
-        <Experiences />
         <GuestReviews />
         <Gallery />
         <FinalCta />

@@ -2,7 +2,6 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
   Language,
   Room,
-  Experience,
   TimelineEvent,
   Review,
   GalleryItem,
@@ -13,7 +12,6 @@ import {
   SITE_SETTINGS,
   DAR_ROOMS,
   TAROUDANT_TIMELINE,
-  DAR_EXPERIENCES,
   GUEST_REVIEWS,
   GALLERY_ITEMS
 } from '../data/darContent';
@@ -23,7 +21,6 @@ export interface AppContextType {
   setLanguage: (lang: Language) => void;
   isRTL: boolean;
   rooms: Room[];
-  experiences: Experience[];
   timeline: TimelineEvent[];
   reviews: Review[];
   gallery: GalleryItem[];
@@ -53,7 +50,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [settings] = useState<SiteSettings>(SITE_SETTINGS);
   const [rooms] = useState<Room[]>(DAR_ROOMS);
-  const [experiences] = useState<Experience[]>(DAR_EXPERIENCES);
   const [timeline] = useState<TimelineEvent[]>(TAROUDANT_TIMELINE);
   const [reviews] = useState<Review[]>(GUEST_REVIEWS);
   const [gallery] = useState<GalleryItem[]>(GALLERY_ITEMS);
@@ -109,7 +105,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setLanguage,
         isRTL: language === 'ar',
         rooms,
-        experiences,
         timeline,
         reviews,
         gallery,

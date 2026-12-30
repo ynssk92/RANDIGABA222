@@ -29,16 +29,6 @@ export interface Room {
   gallery: string[];
 }
 
-export interface Experience {
-  id: string;
-  title: LocalizedString;
-  shortStory: LocalizedString;
-  duration?: string;
-  distance?: string;
-  image: string;
-  category: LocalizedString;
-}
-
 export interface TimelineEvent {
   time: string;
   title: LocalizedString;

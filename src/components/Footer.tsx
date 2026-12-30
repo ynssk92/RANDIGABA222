@@ -138,7 +138,14 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <span>By bird</span>
+            <a
+              href="https://www.instagram.com/bird.agencyma"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold uppercase tracking-wider hover:text-[#FCFBF7] transition-colors"
+            >
+              By bird
+            </a>
           </div>
         </div>
       </div>

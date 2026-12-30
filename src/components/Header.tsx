@@ -24,7 +24,6 @@ export const Header: React.FC = () => {
   const navItems = [
     { href: '#dar', label: { en: 'The Dar', fr: 'Le Dar', ar: 'الدار' } },
     { href: '#rooms', label: { en: 'Rooms', fr: 'Chambres', ar: 'الغرف' } },
-    { href: '#experiences', label: { en: 'Experiences', fr: 'Expériences', ar: 'التجارب' } },
     { href: '#taroudant', label: { en: 'Taroudant', fr: 'Taroudant', ar: 'تارودانت' } },
     { href: '#gallery', label: { en: 'Gallery', fr: 'Galerie', ar: 'الصور' } },
   ];

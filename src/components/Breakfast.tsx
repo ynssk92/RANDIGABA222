@@ -90,7 +90,7 @@ export const Breakfast: React.FC = () => {
             <div className="space-y-5 border-t border-[#4B502E]/20 pt-6">
               {elements.map((item, idx) => (
                 <div key={idx} className="flex flex-col">
-                  <span className="font-serif text-lg text-[#24241F] font-normal mb-1">
+                  <span className="font-serif text-lg text-[#454B2C] font-bold mb-1">
                     {item.name[language]}
                   </span>
                   <span className="font-sans text-xs text-[#24241F]/70 leading-relaxed">
