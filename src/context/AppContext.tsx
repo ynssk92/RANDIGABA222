@@ -14,7 +14,7 @@ import {
   TAROUDANT_TIMELINE,
   GUEST_REVIEWS,
   GALLERY_ITEMS
-} from '../data/darContent';
+} from '../content/darContent';
 
 export interface AppContextType {
   language: Language;
